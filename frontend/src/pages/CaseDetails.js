@@ -95,6 +95,15 @@ export default function CaseDetails() {
     });
   };
 
+  const handleAddToNotes = (content, title) => {
+    addNote({
+      title: title || `Note from ${caseData.caseName}`,
+      content: content,
+      caseId: caseData.id,
+    });
+    toast.success('Added to notes successfully');
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
