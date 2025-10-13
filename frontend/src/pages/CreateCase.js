@@ -102,8 +102,9 @@ export default function CreateCase() {
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-blue-600 rounded-lg">
+              <div className="p-2 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl shadow-md relative">
                 <Mic className="w-6 h-6 text-white" />
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
               </div>
               <h1 className="text-2xl font-bold text-blue-900">Create New Audio Case</h1>
             </div>
