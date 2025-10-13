@@ -100,11 +100,31 @@ export default function Dashboard() {
       <header className="bg-white border-b border-blue-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-blue-600 rounded-lg">
-                <Mic className="w-6 h-6 text-white" />
+            <div className="flex items-center space-x-6">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-blue-600 rounded-lg">
+                  <Mic className="w-6 h-6 text-white" />
+                </div>
+                <h1 className="text-2xl font-bold text-blue-900">Medical Audio Cases</h1>
               </div>
-              <h1 className="text-2xl font-bold text-blue-900">Medical Audio Cases</h1>
+              <nav className="flex space-x-1">
+                <Button
+                  variant="ghost"
+                  onClick={() => navigate('/dashboard')}
+                  className="text-blue-700 bg-blue-50 hover:bg-blue-100"
+                  data-testid="nav-cases-button"
+                >
+                  Cases
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => navigate('/notes')}
+                  className="text-gray-600 hover:text-blue-700 hover:bg-blue-50"
+                  data-testid="nav-notes-button"
+                >
+                  Notes
+                </Button>
+              </nav>
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600" data-testid="user-name">Welcome, {user?.name}</span>
