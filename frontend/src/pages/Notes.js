@@ -107,10 +107,11 @@ export default function Notes() {
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-6">
               <div className="flex items-center space-x-3 cursor-pointer" onClick={() => navigate('/dashboard')}>
-                <div className="p-2 bg-blue-600 rounded-lg">
+                <div className="p-2 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl shadow-md relative">
                   <Mic className="w-6 h-6 text-white" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
                 </div>
-                <h1 className="text-2xl font-bold text-blue-900">Medical Audio Cases</h1>
+                <h1 className="text-2xl font-bold text-blue-900">MedEcho AI</h1>
               </div>
               <nav className="flex space-x-1">
                 <Button
