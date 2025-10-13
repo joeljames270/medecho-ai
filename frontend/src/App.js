@@ -2,12 +2,14 @@ import React from 'react';
 import '@/App.css';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { NotesProvider } from './context/NotesContext';
 import { Toaster } from './components/ui/sonner';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import CreateCase from './pages/CreateCase';
 import CaseDetails from './pages/CaseDetails';
+import Notes from './pages/Notes';
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
