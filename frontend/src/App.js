@@ -90,6 +90,14 @@ function AppContent() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/notes"
+          element={
+            <ProtectedRoute>
+              <Notes />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
       <Toaster position="top-right" richColors />
     </>
@@ -99,9 +107,11 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <AppContent />
-      </BrowserRouter>
+      <NotesProvider>
+        <BrowserRouter>
+          <AppContent />
+        </BrowserRouter>
+      </NotesProvider>
     </AuthProvider>
   );
 }
