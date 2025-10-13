@@ -5,16 +5,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Badge } from '../components/ui/badge';
 import { Separator } from '../components/ui/separator';
 import { toast } from 'sonner';
-import { ArrowLeft, CheckCircle, XCircle, AlertCircle, Mic, Calendar } from 'lucide-react';
+import { ArrowLeft, CheckCircle, XCircle, AlertCircle, Mic, Calendar, MessageCircle, StickyNote } from 'lucide-react';
 import axios from 'axios';
+import { useNotes } from '../context/NotesContext';
+import ChatDrawer from '../components/ChatDrawer';
 
 const LAMBDA_URL = 'https://mock-lambda-url.us-east-1.on.aws';
 
 export default function CaseDetails() {
   const [caseData, setCaseData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [chatOpen, setChatOpen] = useState(false);
   const { caseId } = useParams();
   const navigate = useNavigate();
+  const { addNote } = useNotes();
 
   useEffect(() => {
     fetchCaseDetails();
