@@ -304,14 +304,40 @@ export default function CaseDetails() {
           <CardContent>
             <ul className="space-y-3" data-testid="feedback-list">
               {analysis?.feedback?.map((item, index) => (
-                <li key={index} className="text-gray-700 pl-4 border-l-2 border-blue-300">
-                  {item}
+                <li key={index} className="flex items-start justify-between group">
+                  <span className="text-gray-700 pl-4 border-l-2 border-blue-300 flex-1">
+                    {item}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="ml-4 opacity-0 group-hover:opacity-100 transition-opacity text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                    onClick={() => handleAddToNotes(item, `Feedback: ${caseData.caseName}`)}
+                    data-testid={`add-feedback-to-notes-${index}`}
+                  >
+                    <StickyNote className="w-4 h-4 mr-1" />
+                    Add to Notes
+                  </Button>
                 </li>
               ))}
             </ul>
           </CardContent>
         </Card>
       </main>
+
+      {/* Floating Chat Button */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <Button
+          onClick={() => setChatOpen(true)}
+          className="bg-blue-600 hover:bg-blue-700 shadow-lg rounded-full w-14 h-14 p-0"
+          data-testid="chat-button"
+        >
+          <MessageCircle className="w-6 h-6" />
+        </Button>
+      </div>
+
+      {/* Chat Drawer */}
+      <ChatDrawer open={chatOpen} onOpenChange={setChatOpen} caseData={caseData} />
     </div>
   );
 }
