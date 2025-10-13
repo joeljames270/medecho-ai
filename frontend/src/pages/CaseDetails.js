@@ -326,7 +326,7 @@ export default function CaseDetails() {
       </main>
 
       {/* Floating Chat Button */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-6 right-20 z-[60]">
         <Button
           onClick={() => setChatOpen(true)}
           className="bg-blue-600 hover:bg-blue-700 shadow-lg rounded-full w-14 h-14 p-0"
