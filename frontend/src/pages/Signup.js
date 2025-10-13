@@ -39,12 +39,15 @@ export default function Signup() {
       <Card className="w-full max-w-md shadow-xl border-blue-100">
         <CardHeader className="space-y-3 text-center">
           <div className="flex justify-center mb-2">
-            <div className="p-3 bg-blue-600 rounded-full">
-              <Stethoscope className="w-8 h-8 text-white" />
+            <div className="p-3 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg">
+              <div className="relative">
+                <Activity className="w-8 h-8 text-white" />
+                <Brain className="w-4 h-4 text-blue-200 absolute -top-1 -right-1" />
+              </div>
             </div>
           </div>
           <CardTitle className="text-3xl font-bold text-blue-900">Create Account</CardTitle>
-          <CardDescription className="text-base">Join to start analyzing audio cases</CardDescription>
+          <CardDescription className="text-base">Join MedEcho AI to analyze audio cases</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
